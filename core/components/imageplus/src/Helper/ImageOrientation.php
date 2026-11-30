@@ -77,7 +77,9 @@ class ImageOrientation
     {
         $imageSize = @getimagesize($path);
         if ($imageSize && $imageSize['mime'] === 'image/jpeg' && self::isRotated(self::getFromFile($path))) {
-            [$imageSize[0], $imageSize[1]] = [$imageSize[1], $imageSize[0]];
+            $width = $imageSize[0];
+            $imageSize[0] = $imageSize[1];
+            $imageSize[1] = $width;
         }
         return $imageSize;
     }
@@ -157,9 +159,11 @@ class ImageOrientation
         }
         $byteOrder = substr($tiff, 0, 2);
         if ($byteOrder === 'II') {
-            [$short, $long] = ['v', 'V'];
+            $short = 'v';
+            $long = 'V';
         } elseif ($byteOrder === 'MM') {
-            [$short, $long] = ['n', 'N'];
+            $short = 'n';
+            $long = 'N';
         } else {
             return 1;
         }

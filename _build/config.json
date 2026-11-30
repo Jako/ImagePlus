@@ -3,7 +3,7 @@
   "lowCaseName": "imageplus",
   "description": "Advanced Image Template Variable",
   "author": "Alan Pich, Thomas Jakobi",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "package": {
     "elements": {
       "chunks": [
@@ -15,7 +15,12 @@
         {
           "name": "ImagePlus.image",
           "file": "imageplus.image.html",
-          "description": "Demo chunk for Image+ snippet output."
+          "description": "Chunk for the URL, alt, caption and credits output of the Image+ snippet."
+        },
+        {
+          "name": "ImagePlus.url",
+          "file": "imageplus.url.html",
+          "description": "Chunk for the URL output of the Image+ snippet."
         }
       ],
       "plugins": [
@@ -88,6 +93,11 @@
             {
               "name": "tpl",
               "value": "ImagePlus.image"
+            },
+            {
+              "name": "check",
+              "type": "combo-boolean",
+              "value": "0"
             }
           ]
         },
@@ -100,6 +110,11 @@
               "name": "dryRun",
               "type": "combo-boolean",
               "value": "1"
+            },
+            {
+              "name": "calls",
+              "type": "combo-boolean",
+              "value": "0"
             }
           ]
         },

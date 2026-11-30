@@ -22,6 +22,7 @@ users or members of the Administrator user group.
 | Property | Description                                               | Default |
 |----------|-----------------------------------------------------------|---------|
 | dryRun   | Report the changes of the migration without saving them. | 1       |
+| calls    | Migrate the ImagePlus snippet calls too.                 | 0       |
 
 First check the changes:
 
@@ -36,6 +37,48 @@ Migrate afterwards:
 ```
 
 An empty `dryRun` property keeps the dry run.
+
+## ImagePlus Snippet Calls
+
+The `type` property of the ImagePlus snippet is removed and the `tpl` chunk, by
+default `ImagePlus.image`, is now always used. An update from Image+ 2.x with the
+enabled setup option rewrites the calls in chunks, templates and resources, so
+that they use the same chunk as before or the `ImagePlus.url` chunk for the URL
+of the image. Calls with `type` set to `check` get the `check` property.
+
+Of the phpThumb parameters in the `options` property, only `w`, `h`, `zc`, `f`
+and `q` change the image, `zc` only trims the image from its center. Calls with
+other parameters or `zc` positions are logged too.
+
+Calls in static elements, template variable values and calls, that can't be
+rewritten safely, are logged in
+`core/cache/logs/imageplus_migration.log` and have to be changed manually.
+
+!!! note "Update from Image+ 3.0.0"
+
+    Image+ 3.0.0 did not migrate the snippet calls and an update from 3.0.0 does
+    not migrate them automatically. If you updated to Image+ 3.0.0 before, check
+    and migrate the calls with the ImagePlusMigration snippet. Don't do this, if
+    you have already changed your calls for Image+ 3.x:
+
+    ```
+    [[!ImagePlusMigration? &calls=`1`]]
+    [[!ImagePlusMigration? &calls=`1` &dryRun=`0`]]
+    ```
+
+The migration does not find calls in these places, please check them yourself:
+
+- PHP code, i.e. `runSnippet` calls in snippets and plugins
+- Fenom or pdoTools syntax
+- Property sets, system settings and context settings
+- Resource fields other than the content
+
+## Output Options
+
+The migration of the snippet calls also logs the template variables with a
+disabled output option **Generate Thumb URL**, since the output is always the URL
+of the image crop file now, and with additional phpThumb parameters, that don't
+change the image. The template variables are not changed.
 
 ## Photos with an EXIF Orientation
 

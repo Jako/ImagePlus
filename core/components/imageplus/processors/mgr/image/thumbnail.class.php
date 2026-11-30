@@ -94,16 +94,18 @@ class ImagePlusImageThumbnailProcessor extends Processor
         if ($imageSize['mime'] === 'image/jpeg') {
             $orientation = ImageOrientation::get($path ? (string)file_get_contents($path, false, null, 0, ImageOrientation::HEADER_LENGTH) : substr($content, 0, ImageOrientation::HEADER_LENGTH));
         }
-        [$sourceWidth, $sourceHeight] = ImageOrientation::isRotated($orientation) ? [$imageSize[1], $imageSize[0]] : [$imageSize[0], $imageSize[1]];
-        [$targetWidth, $targetHeight] = $this->getTargetSize($sourceWidth, $sourceHeight, $width, $height);
+        $isRotated = ImageOrientation::isRotated($orientation);
+        $sourceWidth = $isRotated ? $imageSize[1] : $imageSize[0];
+        $sourceHeight = $isRotated ? $imageSize[0] : $imageSize[1];
+        $targetSize = $this->getTargetSize($sourceWidth, $sourceHeight, $width, $height);
 
         $thumbnail = null;
         // Imagick without autoOrient can't create the upright thumbnail of a rotated image, GD rotates it instead
         if (extension_loaded('imagick') && ($orientation === 1 || method_exists('Imagick', 'autoOrient'))) {
-            $thumbnail = $this->createWithImagick($path, $content, $targetWidth, $targetHeight, $outputExtension);
+            $thumbnail = $this->createWithImagick($path, $content, $targetSize['width'], $targetSize['height'], $outputExtension);
         }
         if ($thumbnail === null) {
-            $thumbnail = $this->createWithGd($path, $content, $imageSize, $fileSize, $targetWidth, $targetHeight, $outputExtension, $orientation);
+            $thumbnail = $this->createWithGd($path, $content, $imageSize, $fileSize, $targetSize['width'], $targetSize['height'], $outputExtension, $orientation);
         }
         if ($thumbnail === null && $imageSize['mime'] === 'image/jpeg') {
             $thumbnail = $this->createFromExif($path, $content, $orientation);
@@ -175,7 +177,7 @@ class ImagePlusImageThumbnailProcessor extends Processor
      * @param int $sourceHeight
      * @param int $width
      * @param int $height
-     * @return int[]
+     * @return array{width: int, height: int}
      */
     private function getTargetSize(int $sourceWidth, int $sourceHeight, int $width, int $height): array
     {
@@ -187,7 +189,10 @@ class ImagePlusImageThumbnailProcessor extends Processor
             $scales[] = $height / $sourceHeight;
         }
         $scale = min($scales);
-        return [max(1, (int)round($sourceWidth * $scale)), max(1, (int)round($sourceHeight * $scale))];
+        return [
+            'width' => max(1, (int)round($sourceWidth * $scale)),
+            'height' => max(1, (int)round($sourceHeight * $scale)),
+        ];
     }
 
     /**

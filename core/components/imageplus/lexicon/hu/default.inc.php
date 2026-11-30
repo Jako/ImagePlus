@@ -34,7 +34,7 @@ $_lang['imageplus.allowCredits'] = 'Mutasd a kreditek mezőt';
 $_lang['imageplus.allowCredits_desc'] = 'Lehetővé teszi a felhasználó számára, hogy megadja a kép kreditpontját.';
 /** Output options render **/
 $_lang['imageplus.phpThumbParams'] = 'További phpThumb paraméterek';
-$_lang['imageplus.phpThumbParams_desc'] = '(Választható) phpThumb paraméterek a kimeneti chunk options helyőrzőjéhez, pl. egy pthumb kimeneti szűrőhöz. A dokumentáció megtalálható <a href="https://raw.githubusercontent.com/JamesHeinrich/phpThumb/master/docs/phpthumb.readme.txt" target="_blank">itt</a>.';
+$_lang['imageplus.phpThumbParams_desc'] = '(Választható) phpThumb paraméterek. A w, h, zc, f és q átméretezi a képkivágást, minden paraméter elérhető a kimeneti chunk options helyőrzőjében, pl. egy pthumb kimeneti szűrőhöz. A dokumentáció megtalálható <a href="https://raw.githubusercontent.com/JamesHeinrich/phpThumb/master/docs/phpthumb.readme.txt" target="_blank">itt</a>.';
 $_lang['imageplus.outputChunk'] = 'Kimeneti chunk';
 $_lang['imageplus.outputChunk_desc'] = 'Válasszon ki egy darabot a tv-kimenethez. Hagyja üresen a nyers url kimenethez.';
 /** Placeholder descriptions */

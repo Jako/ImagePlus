@@ -34,7 +34,7 @@ $_lang['imageplus.allowCredits'] = 'Vis feltet Credits';
 $_lang['imageplus.allowCredits_desc'] = 'Tillader brugeren at angive en kredit for billedet.';
 /** Output options render **/
 $_lang['imageplus.phpThumbParams'] = 'Ekstra phpThumb parametre';
-$_lang['imageplus.phpThumbParams_desc'] = '(Valgfrit) phpThumb parametre til options-pladsholderen i output chunk\'en, f.eks. til et pthumb output filter. Dokumentationen kan findes <a href="https://raw.githubusercontent.com/JamesHeinrich/phpThumb/master/docs/phpthumb.readme.txt" target="_blank">her</a>.';
+$_lang['imageplus.phpThumbParams_desc'] = '(Valgfrit) phpThumb parametre. w, h, zc, f og q ændrer størrelsen på billedudsnittet, alle parametre er tilgængelige i options-pladsholderen i output chunk\'en, f.eks. til et pthumb output filter. Dokumentationen kan findes <a href="https://raw.githubusercontent.com/JamesHeinrich/phpThumb/master/docs/phpthumb.readme.txt" target="_blank">her</a>.';
 $_lang['imageplus.outputChunk'] = 'Output chunk';
 $_lang['imageplus.outputChunk_desc'] = 'Vælg en chunk til tv-udgang. Lad det være tomt for rå url-udgang.';
 /** Placeholder descriptions */

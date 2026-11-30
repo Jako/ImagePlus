@@ -8,10 +8,13 @@
 
 namespace TreehillStudio\ImagePlus\Helper;
 
+use modChunk;
 use modContext;
 use modContextSetting;
 use modMediaSource;
+use modResource;
 use modSystemSetting;
+use modTemplate;
 use modTemplateVar;
 use modTemplateVarResource;
 use modX;
@@ -29,6 +32,9 @@ use xPDO;
  * the minimal image width/height input options and to the size of the image crop in the image crops input option. The
  * target ratio is converted to the ratio of the image crop. Remove these and the predefined crop sizes/aspect ratios
  * system and context settings.
+ *
+ * The ImagePlus snippet calls in chunks, templates and resources are rewritten by migrateCalls, that is not part of
+ * run, since it must not change calls, that were written for Image+ 3.x.
  *
  * In dry run mode, nothing is saved or removed and the changes are only reported.
  */
@@ -99,6 +105,32 @@ class Migration
     }
 
     /**
+     * Log the template variables with output options, that change the output differently in Image+ 3.x. The options
+     * are not changed.
+     *
+     * @return void
+     */
+    public function checkOutputOptions()
+    {
+        /** @var modTemplateVar[] $tvs */
+        $tvs = $this->modx->getIterator('modTemplateVar', ['type' => 'imageplus']);
+        foreach ($tvs as $tv) {
+            $properties = $tv->get('output_properties');
+            if (!is_array($properties)) {
+                continue;
+            }
+            $tvName = 'the template variable "' . $tv->get('name') . '" (' . $tv->get('id') . ')';
+            if (array_key_exists('generateUrl', $properties) && in_array($properties['generateUrl'], [false, 0, '0', '', 'false'], true)) {
+                $this->log(xPDO::LOG_LEVEL_ERROR, 'The output option "Generate Thumb URL" of ' . $tvName . ' was disabled. The output is the url of the image crop file now, not the url of the original image.', true);
+            }
+            $unsupported = SnippetCalls::getUnsupportedParams((string)($properties['phpThumbParams'] ?? ''));
+            if ($unsupported) {
+                $this->log(xPDO::LOG_LEVEL_ERROR, 'The additional phpThumb parameters ' . implode(', ', $unsupported) . ' of ' . $tvName . ' are not used for the image crop.', true);
+            }
+        }
+    }
+
+    /**
      * Get the collected log messages.
      *
      * @return array Each message as array with the keys level and message.
@@ -163,6 +195,130 @@ class Migration
     protected function verb(string $past, string $infinitive): string
     {
         return ($this->dryRun) ? 'Would ' . $infinitive : $past;
+    }
+
+    /**
+     * Rewrite the ImagePlus snippet calls of Image+ 2.x in chunks, templates and resources. Calls in static elements,
+     * template variable values and calls, that can't be rewritten safely, are only logged.
+     *
+     * The calls are migrated only once, since a migrated call is not distinguishable from a call of Image+ 2.x.
+     *
+     * @return void
+     */
+    public function migrateCalls()
+    {
+        $key = 'imageplus.migrated_calls';
+        if ($this->modx->getCount('modSystemSetting', ['key' => $key])) {
+            $this->log(xPDO::LOG_LEVEL_INFO, 'The ImagePlus snippet calls are already migrated. Remove the system setting ' . $key . ' to migrate them again.');
+            return;
+        }
+        // The old calls have to be logged
+        $logLevel = $this->modx->setLogLevel(xPDO::LOG_LEVEL_INFO);
+
+        // The output options are checked only once like the calls
+        $this->checkOutputOptions();
+
+        $outputChunks = [];
+        /** @var modTemplateVar[] $tvs */
+        $tvs = $this->modx->getIterator('modTemplateVar', ['type' => 'imageplus']);
+        foreach ($tvs as $tv) {
+            $properties = $tv->get('output_properties');
+            $outputChunks[$tv->get('name')] = (is_array($properties)) ? (string)($properties['outputChunk'] ?? '') : '';
+        }
+        $getOutputChunk = function (string $tvName) use ($outputChunks) {
+            if (strpos($tvName, '[[') !== false) {
+                return (array_filter($outputChunks)) ? null : '';
+            }
+            return $outputChunks[$tvName] ?? '';
+        };
+
+        $countCalls = 0;
+        $countManual = 0;
+        $targets = [
+            // writable: change the content, otherwise only log the calls
+            modChunk::class => ['field' => 'snippet', 'nameField' => 'name', 'writable' => true],
+            modTemplate::class => ['field' => 'content', 'nameField' => 'templatename', 'writable' => true],
+            modResource::class => ['field' => 'content', 'nameField' => 'pagetitle', 'writable' => true],
+            modTemplateVar::class => ['field' => 'default_text', 'nameField' => 'name', 'writable' => false],
+            modTemplateVarResource::class => ['field' => 'value', 'nameField' => 'contentid', 'writable' => false],
+        ];
+        foreach ($targets as $class => $target) {
+            $field = $target['field'];
+            $nameField = $target['nameField'];
+            $writable = $target['writable'];
+            $c = $this->modx->newQuery($class);
+            $c->where([$field . ':LIKE' => '%[[%ImagePlus%']);
+            foreach ($this->modx->getIterator($class, $c) as $object) {
+                $content = (string)(($field === 'snippet' || $class === modTemplate::class) ? $object->getContent() : $object->get($field));
+                $static = !$writable || (in_array($class, [modChunk::class, modTemplate::class]) && $object->get('static'));
+                $name = $class . ' "' . $object->get($nameField) . '" (' . $object->get('id') . ')';
+                $newContent = $content;
+                $changed = 0;
+                // Rewrite from the end, so that the positions of the previous calls are not changed
+                foreach (array_reverse(SnippetCalls::find($content)) as $found) {
+                    // A call, that contains a rewritten nested call, has to be read again
+                    $current = SnippetCalls::find(substr($newContent, $found['start']))[0]['call'] ?? null;
+                    $result = ($current === null) ? ['call' => '', 'error' => 'The call is not closed.'] : SnippetCalls::rewrite($current, $getOutputChunk);
+                    if (isset($result['error'])) {
+                        $this->log(xPDO::LOG_LEVEL_ERROR, 'Please check the ImagePlus call in the ' . $name . ': ' . $result['error'] . ' Call: ' . ($current ?? substr($content, $found['start'], 200)), true);
+                        $countManual++;
+                        continue;
+                    }
+                    $unsupported = SnippetCalls::getUnsupportedOptions($current);
+                    if ($unsupported) {
+                        $this->log(xPDO::LOG_LEVEL_ERROR, 'The options ' . implode(', ', $unsupported) . ' of the ImagePlus call in the ' . $name . ' are not used for the image crop. Call: ' . $current, true);
+                        $countManual++;
+                    }
+                    if ($result['call'] !== $current) {
+                        if ($static) {
+                            $this->log(xPDO::LOG_LEVEL_ERROR, 'Please change the ImagePlus call in the ' . $name . ' from: ' . $current . ' to: ' . $result['call'], true);
+                            $countManual++;
+                        } else {
+                            $this->log(xPDO::LOG_LEVEL_INFO, $this->verb('Changed', 'change') . ' the ImagePlus call in the ' . $name . ' from: ' . $current . ' to: ' . $result['call'], true);
+                            $newContent = substr_replace($newContent, $result['call'], $found['start'], strlen($current));
+                            $changed++;
+                        }
+                    }
+                }
+                if (!$changed) {
+                    continue;
+                }
+                if ($class === modResource::class) {
+                    $object->set('content', $newContent);
+                } else {
+                    $object->setContent($newContent);
+                }
+                if ($this->dryRun || $object->save()) {
+                    $countCalls += $changed;
+                } else {
+                    $this->log(xPDO::LOG_LEVEL_ERROR, 'Could not save the ' . $name . '.', true);
+                    $countManual += $changed;
+                }
+            }
+        }
+
+        if ($countCalls) {
+            $this->log(xPDO::LOG_LEVEL_INFO, $this->verb('Changed', 'change') . ' ' . $countCalls . ' ImagePlus snippet calls.');
+        }
+        if ($countManual) {
+            $this->log(xPDO::LOG_LEVEL_WARN, $countManual . ' ImagePlus snippet calls have to be checked manually. Please check core/cache/logs/imageplus_migration.log');
+        }
+        if (!$this->dryRun) {
+            $setting = $this->modx->newObject('modSystemSetting');
+            $setting->set('key', $key);
+            $setting->fromArray([
+                'value' => '1',
+                'xtype' => 'combo-boolean',
+                'namespace' => 'imageplus',
+                'area' => 'system',
+            ]);
+            $setting->save();
+            if ($countCalls) {
+                $this->modx->getCacheManager();
+                $this->modx->cacheManager->refresh();
+            }
+        }
+        $this->modx->setLogLevel($logLevel);
     }
 
     /**

@@ -154,9 +154,18 @@ before Image+ 3.0), the crop file is created on the first output. Use an image
 crop with the needed size for each output size.
 
 The `format` property of the ImagePlus snippet creates the crop files in another
-image format on the first output. For further image processing, i.e. for
-different sizes, use the pThumb output filter with the `source.src` and the
-`options` or `crop.options` placeholders in the output chunk:
+image format on the first output.
+
+The phpThumb parameters `w`, `h`, `zc`, `f` and `q` in the `options` snippet
+property or the additional phpThumb parameters create a resized crop file on the
+first output too, i.e. `w=350&f=webp`. The image crop fits into `w` and `h`
+without being enlarged. With `zc=1`, it is trimmed from its center to fill both.
+`f` sets the image format (the `format` property has priority) and `q` the
+quality of JPEG, WebP and AVIF files. These parameters are used for all image
+crops.
+
+For further image processing, i.e. for other filters, use the pThumb output
+filter with the `source.src` and the `options` or `crop.options` placeholders in the output chunk:
 
 ```html
 <img src="[[+source.src:pthumb=`[[+crop.options]]&w=640&f=webp`]]" alt="[[+alt:htmlent]]">
@@ -170,8 +179,8 @@ Several advanced output options are available for an *Image+* TV:
 
 These phpThumb parameters are added to the `options` placeholder of the output
 chunk [^5]. They replace the target size of the image crop in this placeholder and
-can be used with a pthumb output filter in the output chunk. They don't change
-the URL of the image crop file.
+can be used with a pthumb output filter in the output chunk. Only `w`, `h`, `zc`,
+`f` and `q` change the image crop file, see [Image Output](#image-output).
 
 #### Image Crop
 
@@ -218,10 +227,11 @@ following properties can be set in the snippet call:
 
 | Property | Description                                                                                                       | Default          |
 |----------|-------------------------------------------------------------------------------------------------------------------|------------------|
+| check    | Output `image` or `noimage`, depending on whether the value contains an image. The `tpl` chunk is not used.       | 0                |
 | crop     | Key of the image crop used for the output. The first image crop is used by default.                               | -                |
 | docid    | Resource where the Image+ TV value is received from.                                                              | Current resource |
 | format   | Image format of the image crop files: `jpg`, `png`, `gif`, `webp` or `avif` [^10].                                | -                |
-| options  | phpThumb options for the options placeholder of the template chunk [^5].                                          | -                |
+| options  | phpThumb options, `w`, `h`, `zc`, `f` and `q` resize the image crop [^5].                                         | -                |
 | source   | Media source ID, if the value is passed with the value property (i.e. a MIGX value) [^7].                         | -                |
 | tpl      | Template chunk for the snippet output [^6]. Without a template chunk, the URL of the image crop file is returned. | ImagePlus.image  |
 | tvname   | Name of the Image+ TV.                                                                                            | -                |
@@ -255,13 +265,12 @@ This snippet call returns the contents of the template variable named
 `imageplus` of resource `1` in the parsed `ImagePlus.demo` chunk. The phpThumb
 option `w=100` (width: 100px) is added to the `options` placeholder.
 
-To check if the template variable contains an image, use an output modifier with
-an empty template chunk:
+To check if the template variable contains an image, set the `check` property:
 
 ```
-[[ImagePlus:notempty=`image`:default=`noimage`?
+[[ImagePlus?
 &tvname=`imageplus`
-&tpl=``
+&check=`1`
 ]]
 ```
 

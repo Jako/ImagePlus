@@ -96,6 +96,28 @@ if (!function_exists('cleanupPluginEvents')) {
     }
 }
 
+if (!function_exists('cleanupSmartyCache')) {
+    function cleanupSmartyCache($modx, $templates)
+    {
+        $cachePath = $modx->getOption(xPDO::OPT_CACHE_PATH) . 'mgr/smarty/';
+        if (!is_dir($cachePath)) {
+            return;
+        }
+        // The compiled file names end with the template name, e.g. <hash>_0.file.imageplus.render.tpl.php
+        $pattern = '/[._](' . implode('|', array_map('preg_quote', $templates)) . ')\.php$/';
+        $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($cachePath, FilesystemIterator::SKIP_DOTS));
+        $countFiles = 0;
+        foreach ($files as $file) {
+            if ($file->isFile() && preg_match($pattern, $file->getFilename()) && unlink($file->getPathname())) {
+                $countFiles++;
+            }
+        }
+        if ($countFiles) {
+            $modx->log(xPDO::LOG_LEVEL_INFO, 'Removed ' . $countFiles . ' compiled Smarty templates.');
+        }
+    }
+}
+
 switch ($options[xPDOTransport::PACKAGE_ACTION]) {
     case xPDOTransport::ACTION_INSTALL:
     case xPDOTransport::ACTION_UPGRADE:
@@ -158,6 +180,8 @@ switch ($options[xPDOTransport::PACKAGE_ACTION]) {
                 }
             }
         }
+        // The input and output templates of the template variable have to be compiled again
+        cleanupSmartyCache($modx, ['imageplus.render.tpl', 'imageplus.options.tpl']);
         $success = true;
         break;
     case xPDOTransport::ACTION_UNINSTALL:

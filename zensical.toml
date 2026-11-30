@@ -15,11 +15,11 @@ nav = [
     "getting-started.md",
     "usage.md",
     "examples.md",
-    "legacy.md",
     "changelog.md",
-    "contributors.md"
+    "contributors.md",
+    "legacy.md"
 ]
-extra_css = ["assets/stylesheets/treehillstudio.css"]
+extra_css = ["assets/stylesheets/treehillstudio.css", "stylesheets/imageplus.css"]
 
 [project.theme]
 custom_dir = "/Users/jako/Documents/MODX/Zensical/TreehillStudio"

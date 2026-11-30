@@ -4,7 +4,7 @@
   "description": "Advanced Image Template Variable",
   "author": "Thomas Jakobi <office@treehillstudio.com>",
   "private": true,
-  "version": "3.0.0",
+  "version": "3.0.1",
   "phpversion": "8.2",
   "modxversion": "2.8",
   "startYear": "2015",
@@ -16,11 +16,11 @@
     "build:images": "node build.js images"
   },
   "devDependencies": {
-    "autoprefixer": "^10.6.2",
+    "autoprefixer": "^10.7.1",
     "cssnano": "^9.9.0",
-    "postcss": "^8.5.32",
-    "sass": "^1.107.1",
-    "terser": "^5.51.2"
+    "postcss": "^8.5.34",
+    "sass": "^1.108.2",
+    "terser": "^5.51.4"
   },
   "dependencies": {
     "cropperjs": "^1.7.0"

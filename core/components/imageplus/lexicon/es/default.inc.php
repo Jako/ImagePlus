@@ -34,7 +34,7 @@ $_lang['imageplus.allowCredits'] = 'Mostrar campo de créditos';
 $_lang['imageplus.allowCredits_desc'] = 'Permitir al usuario introducir un crédito para la imagen.';
 /** Output options render **/
 $_lang['imageplus.phpThumbParams'] = 'Parámetros phpThumb adicionales';
-$_lang['imageplus.phpThumbParams_desc'] = '(Opcional) Parámetros de phpThumb para el marcador de posición options del chunk de salida, por ejemplo, para un filtro de salida pthumb. La documentación se puede encontrar <a href="https://raw.githubusercontent.com/JamesHeinrich/phpThumb/master/docs/phpthumb.readme.txt" target="_blank">aquí</a>.';
+$_lang['imageplus.phpThumbParams_desc'] = '(Opcional) Parámetros de phpThumb. w, h, zc, f y q cambian el tamaño del recorte de la imagen, todos los parámetros están disponibles en el marcador de posición options del chunk de salida, por ejemplo, para un filtro de salida pthumb. La documentación se puede encontrar <a href="https://raw.githubusercontent.com/JamesHeinrich/phpThumb/master/docs/phpthumb.readme.txt" target="_blank">aquí</a>.';
 $_lang['imageplus.outputChunk'] = 'Resultado chunk';
 $_lang['imageplus.outputChunk_desc'] = 'Selecciona un chunk para obtener un resultado del tv. Dejar en vacío para obtener un resultado de la url cruda.';
 /** Placeholder descriptions */

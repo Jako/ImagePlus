@@ -26,6 +26,8 @@ class ImagePlusMigration extends Snippet
         return [
             // An empty value keeps the dry run
             'dryRun::bool' => true,
+            // Only for calls written for Image+ 2.x
+            'calls::bool' => false,
         ];
     }
 
@@ -44,6 +46,9 @@ class ImagePlusMigration extends Snippet
 
         $migration = new Migration($this->modx, $this->getProperty('dryRun'));
         $migration->run();
+        if ($this->getProperty('calls')) {
+            $migration->migrateCalls();
+        }
 
         $levels = [
             xPDO::LOG_LEVEL_ERROR => 'ERROR',

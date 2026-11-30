@@ -34,7 +34,7 @@ $_lang['imageplus.allowCredits'] = 'Afișați câmpul Credite';
 $_lang['imageplus.allowCredits_desc'] = 'Permite utilizatorului să introducă un credit pentru imagine.';
 /** Output options render **/
 $_lang['imageplus.phpThumbParams'] = 'Parametri suplimentari phpThumb';
-$_lang['imageplus.phpThumbParams_desc'] = '(Opțional) Parametri phpThumb pentru substituentul options din chunk-ul de ieșire, de exemplu pentru un filtru de ieșire pthumb. Documentația poate fi găsită <a href="https://raw.githubusercontent.com/JamesHeinrich/phpThumb/master/docs/phpthumb.readme.txt" target="_blank">aici</a>.';
+$_lang['imageplus.phpThumbParams_desc'] = '(Opțional) Parametri phpThumb. w, h, zc, f și q redimensionează decupajul imaginii, toți parametrii sunt disponibili în substituentul options din chunk-ul de ieșire, de exemplu pentru un filtru de ieșire pthumb. Documentația poate fi găsită <a href="https://raw.githubusercontent.com/JamesHeinrich/phpThumb/master/docs/phpthumb.readme.txt" target="_blank">aici</a>.';
 $_lang['imageplus.outputChunk'] = 'Output Chunk';
 $_lang['imageplus.outputChunk_desc'] = 'Selectați o bucată pentru ieșirea TV. Lăsați gol pentru ieșirea în format raw url.';
 /** Placeholder descriptions */

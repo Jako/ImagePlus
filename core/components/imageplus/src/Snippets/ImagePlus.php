@@ -28,6 +28,7 @@ class ImagePlus extends Snippet
             'options' => '',
             'format' => '',
             'tpl::allowEmpty' => 'ImagePlus.image',
+            'check::bool' => false,
             'debug::bool' => $this->imageplus->getOption('debug')
         ];
     }
@@ -46,11 +47,13 @@ class ImagePlus extends Snippet
         $tpl = $this->getProperty('tpl');
         $debug = $this->getProperty('debug');
         $source = $this->getProperty('source');
+        $check = $this->getProperty('check');
 
         if ($value) {
             // Value is set by snippet property
             $data = json_decode($value);
-            if (!$data) {
+            // A plain image path is a valid value for the check
+            if (!$data && !$check) {
                 if ($debug) {
                     $this->modx->log(xPDO::LOG_LEVEL_ERROR, 'Unable to decode JSON in snippet property', '', 'Image+');
                     return 'Unable to decode JSON in snippet property';
@@ -90,6 +93,10 @@ class ImagePlus extends Snippet
             }
         }
 
+        if ($check) {
+            return $this->hasImage((string)$value) ? 'image' : 'noimage';
+        }
+
         // Render the template chunk or return the url of the image crop file without a template chunk
         return ($value) ? $this->imageplus->getImageURL($value, array_merge($tvOutputProperties, $this->getProperties(), [
             'docid' => $docid,
@@ -97,5 +104,21 @@ class ImagePlus extends Snippet
             'phpThumbParams' => $options,
             'outputChunk' => $tpl,
         ]), $tv) : '';
+    }
+
+    /**
+     * Check, if the value contains an image. The value could be an Image+ value, an Image+ value before 3.0 or a plain
+     * image path.
+     *
+     * @param string $value
+     * @return bool
+     */
+    protected function hasImage(string $value): bool
+    {
+        $data = json_decode($value, true);
+        if (is_array($data)) {
+            return !empty($data['image']) || !empty($data['sourceImg']['src']);
+        }
+        return trim($value) !== '';
     }
 }

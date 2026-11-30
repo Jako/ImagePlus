@@ -113,6 +113,11 @@ class Cleanup
             $source->initialize();
             $this->cleanupSource($source, $path, $usedPaths, $minAge);
         }
+        if (!$this->dryRun) {
+            // Cached pages could use a removed crop file of the output options, it is created again on the next output
+            $this->modx->getCacheManager();
+            $this->modx->cacheManager->refresh();
+        }
     }
 
     /**

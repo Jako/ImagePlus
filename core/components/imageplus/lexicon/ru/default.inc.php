@@ -34,7 +34,7 @@ $_lang['imageplus.allowCredits'] = 'Показать поле «Авторы»';
 $_lang['imageplus.allowCredits_desc'] = 'Разрешить пользователю ввести Автора для изображения.';
 /** Output options render **/
 $_lang['imageplus.phpThumbParams'] = 'Дополнительные параметры phpThumb';
-$_lang['imageplus.phpThumbParams_desc'] = '(Необязательно) Параметры phpThumb для плейсхолдера options в чанке вывода, например для output filter pthumb. Документацию можно найти <a href="https://raw.githubusercontent.com/JamesHeinrich/phpThumb/master/docs/phpthumb.readme.txt" target="_blank">здесь</a>.';
+$_lang['imageplus.phpThumbParams_desc'] = '(Необязательно) Параметры phpThumb. w, h, zc, f и q изменяют размер фрагмента изображения, все параметры доступны в плейсхолдере options в чанке вывода, например для output filter pthumb. Документацию можно найти <a href="https://raw.githubusercontent.com/JamesHeinrich/phpThumb/master/docs/phpthumb.readme.txt" target="_blank">здесь</a>.';
 $_lang['imageplus.outputChunk'] = 'Чанк для вывода';
 $_lang['imageplus.outputChunk_desc'] = 'Выберите чанк для вывода TV. Оставьте пустым для обычного вывода текстом.';
 /** Placeholder descriptions */

@@ -59,21 +59,21 @@ class ImageCrop
      * @param int $cropHeight
      * @param int $targetWidth
      * @param int $targetHeight
-     * @return int[]
+     * @return array{width: int, height: int}
      */
     public static function getTargetSize(int $cropWidth, int $cropHeight, int $targetWidth, int $targetHeight): array
     {
         if ($cropWidth <= 0 || $cropHeight <= 0) {
-            return [$targetWidth, $targetHeight];
+            return ['width' => $targetWidth, 'height' => $targetHeight];
         }
         if (!$targetWidth && !$targetHeight) {
-            return [$cropWidth, $cropHeight];
+            return ['width' => $cropWidth, 'height' => $cropHeight];
         } elseif (!$targetWidth) {
             $targetWidth = (int)floor($targetHeight / $cropHeight * $cropWidth);
         } elseif (!$targetHeight) {
             $targetHeight = (int)floor($targetWidth / $cropWidth * $cropHeight);
         }
-        return [max(1, $targetWidth), max(1, $targetHeight)];
+        return ['width' => max(1, $targetWidth), 'height' => max(1, $targetHeight)];
     }
 
     /**
@@ -100,15 +100,18 @@ class ImageCrop
      * @param array $crop
      * @param string $version The modification time or the md5 hash of the image
      * @param string $format The image format of the crop file, the format of the image is used by default
+     * @param int $quality The quality of the crop file, 0 for the default quality
      * @return string
      */
-    public static function getCropName(string $filename, array $crop, string $version, string $format = ''): string
+    public static function getCropName(string $filename, array $crop, string $version, string $format = '', int $quality = 0): string
     {
         $pathinfo = pathinfo($filename);
         $imageHash = implode('-', [
             $crop['cropWidth'], $crop['cropHeight'], $crop['x'], $crop['y'], $crop['scaleX'], $crop['scaleY'],
             $crop['targetWidth'], $crop['targetHeight'], $version
         ]);
+        // The default quality is not part of the hash, so that the names of the existing crop files don't change
+        $imageHash .= ($quality) ? '-q' . $quality : '';
         return $pathinfo['filename'] . '-' . md5($imageHash) . '.' . self::getCropExtension($filename, $format);
     }
 
@@ -190,7 +193,9 @@ class ImageCrop
             'targetWidth' => (int)($crop['targetWidth'] ?? 0),
             'targetHeight' => (int)($crop['targetHeight'] ?? 0),
         ];
-        [$crop['targetWidth'], $crop['targetHeight']] = self::getTargetSize($crop['cropWidth'], $crop['cropHeight'], $crop['targetWidth'], $crop['targetHeight']);
+        $targetSize = self::getTargetSize($crop['cropWidth'], $crop['cropHeight'], $crop['targetWidth'], $crop['targetHeight']);
+        $crop['targetWidth'] = $targetSize['width'];
+        $crop['targetHeight'] = $targetSize['height'];
         return $crop;
     }
 
@@ -225,9 +230,10 @@ class ImageCrop
      * @param int $resourceId The resource for the placeholders of the crop path
      * @param int $tvId The template variable for the placeholders of the crop path
      * @param string $format The image format of the crop file, the format of the image is used by default
+     * @param int $quality The quality of JPEG, WebP and AVIF crop files, 0 for the default quality
      * @return array The path of the crop file in image, its width and height or the error message in error
      */
-    public function create($source, string $filename, array $crop, int $resourceId = 0, int $tvId = 0, string $format = ''): array
+    public function create($source, string $filename, array $crop, int $resourceId = 0, int $tvId = 0, string $format = '', int $quality = 0): array
     {
         $crop = self::normalizeCrop($crop);
         if (!$crop['cropWidth'] || !$crop['cropHeight']) {
@@ -251,7 +257,7 @@ class ImageCrop
         }
 
         $imagePath = $this->getCropFolder($filename, $resourceId, $tvId);
-        $cropName = self::getCropName($filename, $crop, self::getVersion($source, $filename, $file), $format);
+        $cropName = self::getCropName($filename, $crop, self::getVersion($source, $filename, $file), $format, $quality);
 
         $imageSize = getimagesizefromstring($file);
         if (!$imageSize) {
@@ -319,6 +325,8 @@ class ImageCrop
         unset($sourceImage);
 
         ob_start();
+        // -1 is the default quality of GD
+        $outputQuality = ($quality) ?: -1;
         switch ($outputFormat) {
             case 'png':
                 imagepng($targetImage);
@@ -329,13 +337,13 @@ class ImageCrop
                 imagegif($targetImage);
                 break;
             case 'webp':
-                imagewebp($targetImage);
+                imagewebp($targetImage, null, $outputQuality);
                 break;
             case 'avif':
-                imageavif($targetImage);
+                imageavif($targetImage, null, $outputQuality);
                 break;
             default:
-                imagejpeg($targetImage);
+                imagejpeg($targetImage, null, $outputQuality);
         }
         $result = ob_get_clean();
 
