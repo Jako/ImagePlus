@@ -45,7 +45,7 @@
 
 :root > * {
     --md-accent-fg-color: rgba(99, 106, 22, 1);
-    --md-accent-fg-color--transparent: rgba(99, 106, 22, 0.1);
+    --md-accent-fg-color--transparent: rgba(170, 200, 40, 0.14); /* logo color #cbd843, shifted slightly to green */
     --md-footer-bg-color: rgb(40, 49, 59);
     --md-footer-bg-color--dark: rgb(31, 38, 46);
     --md-primary-fg-color: rgb(138, 148, 30);
@@ -59,7 +59,7 @@
 
 [data-md-color-scheme=slate][data-md-color-primary=green] {
     --md-accent-fg-color: rgba(162, 174, 36, 1);
-    --md-accent-fg-color--transparent: rgba(162, 174, 36, 0.2);
+    --md-accent-fg-color--transparent: rgba(170, 200, 40, 0.14); /* logo color #cbd843, shifted slightly to green */
     --md-typeset-color: rgb(240, 240, 240);
     --md-typeset-a-color: rgb(162, 174, 36);
     --md-primary-fg-color: rgb(162, 174, 36);
@@ -273,3 +273,97 @@ html .md-footer-meta .md-footer-logo img {
 }
 
 
+
+.md-typeset .admonition .md-button {
+    margin: 0 .2rem .4rem 0;
+}
+
+.md-main .md-typeset a.md-button:focus, .md-main .md-typeset a.md-button:hover {
+    text-decoration: none;
+}
+
+.md-main .md-typeset .admonition a.md-button {
+    background-color: #cbd843;
+    border-color: #cbd843;
+    color: rgb(40, 49, 59);
+}
+
+.md-main .md-typeset .admonition a.md-button:focus, .md-main .md-typeset .admonition a.md-button:hover {
+    background-color: rgb(162, 174, 36);
+    border-color: rgb(162, 174, 36);
+    color: rgb(40, 49, 59);
+}
+
+/* donate admonition */
+:root {
+    --md-admonition-icon--donate: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/></svg>");
+}
+
+.md-typeset .admonition.donate, .md-typeset details.donate {
+    background: linear-gradient(to bottom right, #171b23, #5b7486); /* header gradient */
+    border: 0;
+    color: #fff;
+}
+
+.md-typeset .donate > .admonition-title, .md-typeset .donate > summary {
+    color: #fff;
+    font-size: .8rem; /* theme default for admonitions: .64rem */
+}
+
+.md-typeset .donate > .admonition-title:before, .md-typeset .donate > summary:before {
+    background-color: #fff;
+    -webkit-mask-image: var(--md-admonition-icon--donate);
+    mask-image: var(--md-admonition-icon--donate);
+}
+
+.md-typeset .donate > .admonition-title:after, .md-typeset .donate > summary:after {
+    color: #fff;
+}
+
+.md-main .md-typeset .donate.donate a.md-button {
+    border-radius: .4rem; /* same as the menu entries */
+    padding-left: 1em;
+    padding-right: 1em;
+    background-color: #fff;
+    border-color: #fff;
+    color: rgb(40, 49, 59);
+}
+
+.md-typeset .donate .md-button .twemoji {
+    margin-right: .3rem;
+}
+
+.md-main .md-typeset .donate.donate a.md-button:focus, .md-main .md-typeset .donate.donate a.md-button:hover {
+    background-color: #cbd843;
+    border-color: #cbd843;
+    color: rgb(40, 49, 59);
+}
+
+/* donation box in the right column, only where that column is shown */
+.ths-donate-sidebar {
+    display: none;
+}
+
+@media screen and (min-width: 60em) {
+    .md-sidebar--secondary .ths-donate-sidebar {
+        display: block;
+        padding: 0 .6rem;
+    }
+}
+
+.md-typeset.ths-donate-sidebar .md-button {
+    display: block;
+    margin-right: 0;
+    text-align: center;
+}
+
+/* the same box below the content, where the right column is not shown */
+@media screen and (min-width: 60em) {
+    .ths-donate-content {
+        display: none;
+    }
+
+    .md-sidebar--secondary[hidden] ~ .md-content .ths-donate-content {
+        display: block;
+    }
+}

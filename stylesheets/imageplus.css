@@ -1,0 +1,6 @@
+/* Separate the last menu entry (Legacy Image+ 2.x) with a line */
+.md-nav--primary > .md-nav__list > .md-nav__item:last-child {
+    border-top: .05rem solid var(--md-default-fg-color--lighter);
+    margin-top: .625em;
+    padding-top: .625em;
+}
