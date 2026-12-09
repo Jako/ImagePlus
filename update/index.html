@@ -422,6 +422,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#migx-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MIGX Configuration
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#output-options" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -671,6 +682,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#migx-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MIGX Configuration
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#output-options" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -795,6 +817,64 @@ you have already changed your calls for Image+ 3.x:</p>
 <li>Property sets, system settings and context settings</li>
 <li>Resource fields other than the content</li>
 </ul>
+<h2 id="migx-configuration">MIGX Configuration</h2>
+<p>The setup does not migrate the configuration of MIGX fields with the input
+TV type <code>imageplus</code>. Change the JSON in the <em>Configs</em> textarea of the field and
+the renderer of the grid column manually:</p>
+<table>
+<thead>
+<tr>
+<th>Image+ 2.x</th>
+<th>Image+ 3.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>targetWidth</code></td>
+<td><code>sizes</code> (size of the image crop) and <code>minWidth</code> (minimal width)</td>
+</tr>
+<tr>
+<td><code>targetHeight</code></td>
+<td><code>sizes</code> (size of the image crop) and <code>minHeight</code> (minimal height)</td>
+</tr>
+<tr>
+<td><code>targetRatio</code></td>
+<td><code>sizes</code> (ratio of the image crop)</td>
+</tr>
+<tr>
+<td><code>thumbnailWidth</code></td>
+<td><code>thumbnailHeight</code></td>
+</tr>
+<tr>
+<td><code>allowAltTag</code></td>
+<td><code>allowAltTag</code></td>
+</tr>
+<tr>
+<td><code>allowCaption</code></td>
+<td><code>allowCaption</code></td>
+</tr>
+<tr>
+<td><code>allowCredits</code></td>
+<td><code>allowCredits</code></td>
+</tr>
+<tr>
+<td>-</td>
+<td><code>format</code>, <code>uploadPath</code>, <code>inlinePreview</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>sizes</code> property contains the image crops as a JSON string, i.e. a width of
+200 and a ratio of 2.5 become one image crop with the size <code>200x80</code>:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="nt">&quot;sizes&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;{\&quot;crop\&quot;: {\&quot;name\&quot;: \&quot;Crop\&quot;, \&quot;size\&quot;: \&quot;200x80\&quot;}}&quot;</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">&quot;minWidth&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;200&quot;</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="nt">&quot;allowAltTag&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>The renderer of the grid column is <code>ImagePlus.ColumnRenderer</code> instead of
+<code>ImagePlus.MIGX_Renderer</code>, the old name still works. An Image+ 3.x value does not contain the
+media source, so the <code>source</code> property of the ImagePlus snippet is needed for
+the output of a MIGX field with a media source other than the default one.</p>
 <h2 id="output-options">Output Options</h2>
 <p>The migration of the snippet calls also logs the template variables with a
 disabled output option <strong>Generate Thumb URL</strong>, since the output is always the URL
@@ -905,9 +985,12 @@ side. These crops have to be cropped again.</p>
       <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
+    
       <script src="../assets/javascripts/bundle.9e76c64c.min.js"></script>
       
       
     
+    <script src="../assets/javascripts/toc-toggle.js"></script>
+
   </body>
 </html>
