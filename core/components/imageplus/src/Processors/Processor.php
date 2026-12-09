@@ -12,6 +12,7 @@ use modMediaSource;
 use modProcessor;
 use modX;
 use TreehillStudio\ImagePlus\ImagePlus;
+use xPDO;
 
 /**
  * Class Processor
@@ -42,6 +43,41 @@ abstract class Processor extends modProcessor
     }
 
     abstract public function process();
+
+    /**
+     * Show a JSON error message instead of a blank result, if the request is terminated by a fatal error (i.e. by
+     * reaching the maximum execution time). Processors for long running image operations call this first.
+     */
+    protected function registerShutdownHandler()
+    {
+        register_shutdown_function([$this, 'shutdown']);
+    }
+
+    /**
+     * Shutdown function of registerShutdownHandler
+     */
+    public function shutdown()
+    {
+        $error = error_get_last();
+        if (is_array($error) && isset($error['type']) && $error['type'] === E_ERROR) {
+            $message = (isset($error['message'])) ? $error['message'] : 'Unknown Error!';
+            $this->modx->log(xPDO::LOG_LEVEL_ERROR, 'Script terminated with the error: ' . print_r($error, true), '', static::class);
+            if (php_sapi_name() == 'cli') {
+                fwrite(STDERR, $message . "\n");
+                exit(1);
+            } else {
+                @session_write_close();
+                http_response_code(200);
+                exit(json_encode([
+                    'success' => false,
+                    'message' => $message,
+                    'total' => 0,
+                    'data' => [],
+                    'object' => []
+                ]));
+            }
+        }
+    }
 
     /**
      * Get the media source of the request

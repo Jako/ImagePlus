@@ -73,6 +73,39 @@ The migration does not find calls in these places, please check them yourself:
 - Property sets, system settings and context settings
 - Resource fields other than the content
 
+## MIGX Configuration
+
+The setup does not migrate the configuration of MIGX fields with the input
+TV type `imageplus`. Change the JSON in the *Configs* textarea of the field and
+the renderer of the grid column manually:
+
+| Image+ 2.x       | Image+ 3.x                                                      |
+|------------------|-----------------------------------------------------------------|
+| `targetWidth`    | `sizes` (size of the image crop) and `minWidth` (minimal width) |
+| `targetHeight`   | `sizes` (size of the image crop) and `minHeight` (minimal height) |
+| `targetRatio`    | `sizes` (ratio of the image crop)                               |
+| `thumbnailWidth` | `thumbnailHeight`                                               |
+| `allowAltTag`    | `allowAltTag`                                                   |
+| `allowCaption`   | `allowCaption`                                                  |
+| `allowCredits`   | `allowCredits`                                                  |
+| -                | `format`, `uploadPath`, `inlinePreview`                         |
+
+The `sizes` property contains the image crops as a JSON string, i.e. a width of
+200 and a ratio of 2.5 become one image crop with the size `200x80`:
+
+```json
+{
+    "sizes": "{\"crop\": {\"name\": \"Crop\", \"size\": \"200x80\"}}",
+    "minWidth": "200",
+    "allowAltTag": ""
+}
+```
+
+The renderer of the grid column is `ImagePlus.ColumnRenderer` instead of
+`ImagePlus.MIGX_Renderer`, the old name still works. An Image+ 3.x value does not contain the
+media source, so the `source` property of the ImagePlus snippet is needed for
+the output of a MIGX field with a media source other than the default one.
+
 ## Output Options
 
 The migration of the snippet calls also logs the template variables with a

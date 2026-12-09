@@ -16,7 +16,7 @@ class ImagePlusImageCropProcessor extends Processor
      */
     public function process()
     {
-        register_shutdown_function([$this, 'shutdown']);
+        $this->registerShutdownHandler();
 
         if (!$this->getSource() || !$this->source->checkPolicy('create')) {
             return $this->failure($this->modx->lexicon('permission_denied'));
@@ -54,33 +54,6 @@ class ImagePlusImageCropProcessor extends Processor
             'width' => $cropWidth,
             'height' => $cropHeight
         ]);
-    }
-
-    /**
-     * Display a shutdown message (i.e. in case of reaching the maximum
-     * execution time) instead of just a blank result
-     */
-    public function shutdown()
-    {
-        $error = error_get_last();
-        if (is_array($error) && isset($error['type']) && $error['type'] === E_ERROR) {
-            $message = (isset($error['message'])) ? $error['message'] : 'Unknown Error!';
-            $this->modx->log(xPDO::LOG_LEVEL_ERROR, 'Script terminated with the error: ' . print_r($error, true), '', 'ImagePlusImageCropProcessor');
-            if (php_sapi_name() == 'cli') {
-                fwrite(STDERR, $message . "\n");
-                exit(1);
-            } else {
-                @session_write_close();
-                http_response_code(200);
-                exit(json_encode(array(
-                    'success' => false,
-                    'message' => $message,
-                    'total' => 0,
-                    'data' => [],
-                    'object' => []
-                )));
-            }
-        }
     }
 }
 
