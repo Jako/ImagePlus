@@ -1760,7 +1760,7 @@ First check the unused files:</p>
 <p>See <a href="https://raw.githubusercontent.com/JamesHeinrich/phpThumb/master/docs/phpthumb.readme.txt">phpThumb readme</a> for possible options. Maybe not all options are valid in your installation (because of server restrictions).&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:5" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:6">
-<p>The template chunk placeholder are the same as in the output chunk of the template variable.&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p>The template chunk placeholder are the same as in the output chunk of the template variable. The <code>@CHUNK</code>, <code>@FILE</code>, <code>@CODE</code> and <code>@INLINE</code> bindings are supported, i.e. <code>&amp;tpl=`@INLINE &lt;img src="[[+url]]" alt="[[+alt]]"&gt;`</code>. If pdoTools is installed, it parses the template, i.e. with Fenom syntax, and <code>@FILE</code> follows its settings. Otherwise <code>@FILE</code> reads from <code>assets/elements/chunks/</code>.&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:7">
 <p>Without the source property, the media source of an Image+ 2.x value or the default media source is used. The media source of the template variable is used with the tvname property.&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 4 in the text">&#8617;</a></p>

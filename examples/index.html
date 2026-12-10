@@ -493,6 +493,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="MIGX">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#media-source-of-a-migx-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Media Source of a MIGX Field
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -504,16 +521,22 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#using-the-imageplus-snippet-in-the-getresourcespdoresources-template-chunk" class="md-nav__link">
+    <nav class="md-nav" aria-label="getResources&#x2f;pdoResources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#imageplus-snippet-in-the-template-chunk" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Using the ImagePlus snippet in the getResources/pdoResources template chunk
+        ImagePlus snippet in the template chunk
       </span>
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -682,6 +705,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="MIGX">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#media-source-of-a-migx-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Media Source of a MIGX Field
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -693,16 +733,22 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#using-the-imageplus-snippet-in-the-getresourcespdoresources-template-chunk" class="md-nav__link">
+    <nav class="md-nav" aria-label="getResources&#x2f;pdoResources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#imageplus-snippet-in-the-template-chunk" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Using the ImagePlus snippet in the getResources/pdoResources template chunk
+        ImagePlus snippet in the template chunk
       </span>
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -796,6 +842,43 @@ not use the default media source, set its ID with the source parameter:</p>
 </span></code></pre></div>
 <p>This will give you the prepared URL for the cropped image instead of the raw
 JSON object.</p>
+<h4 id="media-source-of-a-migx-field">Media Source of a MIGX Field</h4>
+<p>An Image+ 3.x value does not contain the media source anymore. The grid column
+and the update window use the media source, that MIGX selects for the field. The
+first match is used:</p>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Media source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The <em>Media Source</em> of the field with the <em>Source From</em> <code>Config</code> and an entry for the context</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The media source of the MIGX template variable, if the field has the <em>Source From</em> <code>MIGX</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>The media source of the template variable of the field (<em>Input TV</em>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The default media source of the context</td>
+</tr>
+</tbody>
+</table>
+<p>The <em>Source From</em> of a field is <code>Config</code> by default, so the media source of the
+MIGX template variable is ignored unless the field is set to <code>MIGX</code>. The
+<code>sourceFrom</code> property in the <em>Configs</em> textarea has no effect.</p>
+<p>The best way is to set the media source in each field with the <em>Source From</em>
+<code>Config</code>, since it does not depend on other settings. Use the <em>Source From</em>
+<code>MIGX</code> only if all fields of the MIGX template variable share its media source.
+The <code>source</code> property of the ImagePlus snippet must be the same media source.</p>
 <h3 id="getresourcespdoresources">getResources/pdoResources</h3>
 <p>In order for the TV to be parsed using the <em>getResources/pdoResources snippet</em>,
 you need to add the following lines to your <em>getResources/pdoResources Snippet</em>
@@ -807,7 +890,7 @@ call:</p>
 use the placeholder <code>[[+tv.name_your_TV]]</code> if the TV's Output Type is set to
 <code>Image+</code>. Without any further changes, the placeholder will contain the URL of
 the cropped image.</p>
-<h3 id="using-the-imageplus-snippet-in-the-getresourcespdoresources-template-chunk">Using the ImagePlus snippet in the getResources/pdoResources template chunk</h3>
+<h4 id="imageplus-snippet-in-the-template-chunk">ImagePlus snippet in the template chunk</h4>
 <p>In your template chunk for calling <em>getResources/pdoResources Snippet</em>, you need
 to add a parameter so that the <em>ImagePlus Snippet</em> call knows the origin ID from
 which to retrieve data:</p>
