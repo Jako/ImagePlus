@@ -47,6 +47,28 @@ not use the default media source, set its ID with the source parameter:
 This will give you the prepared URL for the cropped image instead of the raw
 JSON object.
 
+#### Media Source of a MIGX Field
+
+An Image+ 3.x value does not contain the media source anymore. The grid column
+and the update window use the media source, that MIGX selects for the field. The
+first match is used:
+
+| Priority | Media source                                                                         |
+|----------|--------------------------------------------------------------------------------------|
+| 1        | The *Media Source* of the field with the *Source From* `Config` and an entry for the context |
+| 2        | The media source of the MIGX template variable, if the field has the *Source From* `MIGX`    |
+| 3        | The media source of the template variable of the field (*Input TV*)                          |
+| 4        | The default media source of the context                                                      |
+
+The *Source From* of a field is `Config` by default, so the media source of the
+MIGX template variable is ignored unless the field is set to `MIGX`. The
+`sourceFrom` property in the *Configs* textarea has no effect.
+
+The best way is to set the media source in each field with the *Source From*
+`Config`, since it does not depend on other settings. Use the *Source From*
+`MIGX` only if all fields of the MIGX template variable share its media source.
+The `source` property of the ImagePlus snippet must be the same media source.
+
 ### getResources/pdoResources
 
 In order for the TV to be parsed using the *getResources/pdoResources snippet*,
@@ -63,7 +85,7 @@ use the placeholder `[[+tv.name_your_TV]]` if the TV's Output Type is set to
 `Image+`. Without any further changes, the placeholder will contain the URL of
 the cropped image.
 
-### Using the ImagePlus snippet in the getResources/pdoResources template chunk
+#### ImagePlus snippet in the template chunk
 
 In your template chunk for calling *getResources/pdoResources Snippet*, you need
 to add a parameter so that the *ImagePlus Snippet* call knows the origin ID from

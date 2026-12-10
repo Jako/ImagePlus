@@ -394,7 +394,7 @@ Remove them afterwards:
 
 [^1]: The first entry supercedes the second entry in the list etc.
 [^5]: See [phpThumb readme](https://raw.githubusercontent.com/JamesHeinrich/phpThumb/master/docs/phpthumb.readme.txt) for possible options. Maybe not all options are valid in your installation (because of server restrictions).
-[^6]: The template chunk placeholder are the same as in the output chunk of the template variable.
+[^6]: The template chunk placeholder are the same as in the output chunk of the template variable. The `@CHUNK`, `@FILE`, `@CODE` and `@INLINE` bindings are supported, i.e. ``&tpl=`@INLINE <img src="[[+url]]" alt="[[+alt]]">` ``. If pdoTools is installed, it parses the template, i.e. with Fenom syntax, and `@FILE` follows its settings. Otherwise `@FILE` reads from `assets/elements/chunks/`.
 [^7]: Without the source property, the media source of an Image+ 2.x value or the default media source is used. The media source of the template variable is used with the tvname property.
 [^8]: `{key}` must be replaced with the key of the image crop. An image path or an Image+ 2.x value contains one image crop with the key of the **Image Crop** output option or the key `crop`.
 [^9]: `crop.url` contains only the URL of an image crop file stored in the Image+ value and is empty otherwise. `url`, `width` and `height` contain the URL and the size of the image crop file, which is created if it is missing. They contain the URL and the size of the image, if the image crop is the unchanged image or if the image crop file could not be created.

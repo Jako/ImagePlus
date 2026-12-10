@@ -6,11 +6,11 @@
  * @subpackage lexicon
  */
 $_lang['imageplus.imageplus.docid'] = 'Ressource d’où provient la valeur de TV Image+ .';
-$_lang['imageplus.imageplus.format'] = 'Format d\'image des fichiers de recadrage. Un fichier de recadrage dans un autre format est créé lors du premier affichage. Par défaut, le format du fichier de recadrage est utilisé.';
+$_lang['imageplus.imageplus.format'] = 'Format d’image des fichiers de recadrage. Un fichier de recadrage dans un autre format est créé lors du premier affichage. Par défaut, le format du fichier de recadrage est utilisé.';
 $_lang['imageplus.imageplus.format_image'] = 'Format du fichier de recadrage';
-$_lang['imageplus.imageplus.options'] = 'Options phpThumb. w, h, zc, f et q redimensionnent le recadrage de l\'image, toutes les options sont disponibles dans le placeholder options.';
+$_lang['imageplus.imageplus.options'] = 'Options phpThumb. w, h, zc, f et q redimensionnent le recadrage de l’image, toutes les options sont disponibles dans le placeholder options.';
 $_lang['imageplus.imageplus.source'] = 'ID de la source média, si la valeur est transmise avec la propriété value (p. ex. une valeur MIGX). Par défaut, la source média par défaut.';
-$_lang['imageplus.imageplus.tpl'] = 'Fragment de code (chunck) pour la sortie du snippet. Sans fragment de code, l’URL du fichier de recadrage est renvoyée.';
+$_lang['imageplus.imageplus.tpl'] = 'Fragment de code (chunck) pour la sortie du snippet. Les bindings @CHUNK, @FILE, @CODE et @INLINE sont pris en charge. Sans fragment de code, l’URL du fichier de recadrage est renvoyée.';
 $_lang['imageplus.imageplus.check'] = 'Renvoie image ou noimage selon que la valeur contient une image ou non.';
 $_lang['imageplus.imageplus.tvname'] = 'Nom de la TV Image+.';
 $_lang['imageplus.imagepluscleanup.dryRun'] = 'Signaler les fichiers de recadrage inutilisés sans les supprimer.';

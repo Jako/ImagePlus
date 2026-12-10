@@ -23,9 +23,9 @@ $_lang['imageplus.inlinePreview'] = 'Mostra tutte le immagini su una riga';
 $_lang['imageplus.inlinePreview_desc'] = '(Facoltativo, Sì/No) Mostra i ritagli e l’immagine originale su una riga, quando il pannello della template variable è largo almeno 700 pixel. Predefinito: Sì';
 $_lang['imageplus.format'] = 'Formato immagine';
 $_lang['imageplus.format_desc'] = '(Opzionale) Il formato immagine dei file di ritaglio. Predefinito: WebP';
-$_lang['imageplus.format_image'] = 'Formato dell\'immagine';
+$_lang['imageplus.format_image'] = 'Formato dell’immagine';
 $_lang['imageplus.uploadPath'] = 'Percorso di caricamento';
-$_lang['imageplus.uploadPath_desc'] = '(Opzionale) Il percorso nella media source per le immagini caricate. Sovrascrive l\'impostazione di sistema imageplus.upload_path. Segnaposto disponibili: [[+year]], [[+month]], [[+day]], [[+user]], [[+username]], [[+resource_id]], [[+tv_id]].';
+$_lang['imageplus.uploadPath_desc'] = '(Opzionale) Il percorso nella media source per le immagini caricate. Sovrascrive l’impostazione di sistema imageplus.upload_path. Segnaposto disponibili: [[+year]], [[+month]], [[+day]], [[+user]], [[+username]], [[+resource_id]], [[+tv_id]].';
 $_lang['imageplus.allowAltTag'] = 'Visualizza campo tag Alt';
 $_lang['imageplus.allowAltTag_desc'] = 'Consente all’utente di inserire un titolo/tag-alt per l’immagine.';
 $_lang['imageplus.allowCaption'] = 'Visualizza campo didascalia';
@@ -34,7 +34,7 @@ $_lang['imageplus.allowCredits'] = 'Mostra il campo Credits';
 $_lang['imageplus.allowCredits_desc'] = 'Consente all’utente di inserire un credito per l’immagine.';
 /** Output options render **/
 $_lang['imageplus.phpThumbParams'] = 'Parametri aggiuntivi di phpThumb';
-$_lang['imageplus.phpThumbParams_desc'] = '(Facoltativo) Parametri di phpThumb. w, h, zc, f e q ridimensionano il ritaglio dell\'immagine, tutti i parametri sono disponibili nel segnaposto options del chunk di output, per esempio per un filtro di output pThumb. La documentazione può essere trovata <a href="https://raw.githubusercontent.com/JamesHeinrich/phpThumb/master/docs/phpthumb.readme.txt" target="_blank">qui</a>.';
+$_lang['imageplus.phpThumbParams_desc'] = '(Facoltativo) Parametri di phpThumb. w, h, zc, f e q ridimensionano il ritaglio dell’immagine, tutti i parametri sono disponibili nel segnaposto options del chunk di output, per esempio per un filtro di output pThumb. La documentazione può essere trovata <a href="https://raw.githubusercontent.com/JamesHeinrich/phpThumb/master/docs/phpthumb.readme.txt" target="_blank">qui</a>.';
 $_lang['imageplus.outputChunk'] = 'Chunk Output';
 $_lang['imageplus.outputChunk_desc'] = 'Seleziona un chunk per l’output della variabile tv. Lascia vuoto per avere un semplice url come output.';
 /** Placeholder descriptions */

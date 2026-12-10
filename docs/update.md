@@ -104,7 +104,9 @@ The `sizes` property contains the image crops as a JSON string, i.e. a width of
 The renderer of the grid column is `ImagePlus.ColumnRenderer` instead of
 `ImagePlus.MIGX_Renderer`, the old name still works. An Image+ 3.x value does not contain the
 media source, so the `source` property of the ImagePlus snippet is needed for
-the output of a MIGX field with a media source other than the default one.
+the output of a MIGX field with a media source other than the default one. See
+[Media Source of a MIGX Field](examples.md#media-source-of-a-migx-field) for the
+media source, that is used for a MIGX field.
 
 ## Output Options
 

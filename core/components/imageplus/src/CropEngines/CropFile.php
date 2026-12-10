@@ -13,6 +13,7 @@ use modTemplateVar;
 use modX;
 use TreehillStudio\ImagePlus\Helper\ImageCrop;
 use TreehillStudio\ImagePlus\Helper\ImageOrientation;
+use TreehillStudio\ImagePlus\Helper\Parse;
 use xPDO;
 
 /**
@@ -129,7 +130,7 @@ class CropFile extends AbstractCropEngine
                 'caption' => $data->caption ?? '',
                 'credits' => $data->credits ?? ''
             ], $crops);
-            return $this->modx->getChunk($outputChunk, $chunkParams);
+            return (new Parse($this->modx))->getChunk((string)$outputChunk, $chunkParams);
         } else {
             // Otherwise return raw url
             return $image['url'];
