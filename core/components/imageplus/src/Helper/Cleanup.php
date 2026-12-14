@@ -34,7 +34,7 @@ use xPDO;
 class Cleanup
 {
     /** The name of a crop file: <image name>-<md5 hash>.<extension> */
-    const CROP_FILENAME = '/-[0-9a-f]{32}\.(jpe?g|png|gif|webp)$/i';
+    const CROP_FILENAME = '/-[0-9a-f]{32}\.(jpe?g|png|gif|webp|avif)$/i';
 
     /**
      * A reference to the modX instance
@@ -246,10 +246,11 @@ class Cleanup
 
     /**
      * Get the names of the crop files, that the CropFile crop engine creates for the image crops without an existing
-     * crop file in a media source. The name does not depend on the crop folder.
+     * crop file in a media source. The name does not depend on the crop folder. The names have no extension, because
+     * the image format of a crop file depends on the template variable and the output options.
      *
      * @param string $basePath The base path of the media source
-     * @return array The names as keys
+     * @return array The names without extension as keys
      */
     protected function getGeneratedNames(string $basePath): array
     {
@@ -257,7 +258,7 @@ class Cleanup
         foreach ($this->uncroppedSizes as $size) {
             $filepath = rtrim($basePath, '/') . '/' . $size['image'];
             if (is_file($filepath)) {
-                $names[ImageCrop::getCropName($size['image'], $size['crop'], (string)filemtime($filepath))] = true;
+                $names[pathinfo(ImageCrop::getCropName($size['image'], $size['crop'], (string)filemtime($filepath)), PATHINFO_FILENAME)] = true;
             }
         }
         return $names;
@@ -298,7 +299,7 @@ class Cleanup
                 continue;
             }
             $filePath = $path . '/' . ltrim(str_replace('\\', '/', substr($file->getPathname(), strlen($folder))), '/');
-            if (isset($usedPaths[$filePath]) || isset($generatedNames[$file->getFilename()])) {
+            if (isset($usedPaths[$filePath]) || isset($generatedNames[pathinfo($file->getFilename(), PATHINFO_FILENAME)])) {
                 $countUsed++;
                 continue;
             }

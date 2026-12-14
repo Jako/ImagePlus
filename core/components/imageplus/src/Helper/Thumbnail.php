@@ -176,6 +176,7 @@ class Thumbnail
             'image/png' => @imagecreatefrompng($path),
             'image/gif' => @imagecreatefromgif($path),
             'image/webp' => function_exists('imagecreatefromwebp') ? @imagecreatefromwebp($path) : false,
+            'image/avif' => function_exists('imagecreatefromavif') ? @imagecreatefromavif($path) : false,
             default => false,
         };
     }

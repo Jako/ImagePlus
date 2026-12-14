@@ -42,7 +42,7 @@ class ImagePlusImageThumbnailProcessor extends Processor
 
         $src = $this->prepareSrc((string)$this->getProperty('src'));
         $extension = strtolower(pathinfo($src, PATHINFO_EXTENSION));
-        if ($src === '' || !in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true)) {
+        if ($src === '' || !in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'], true)) {
             $this->outputPlaceholder();
         }
 

@@ -47,7 +47,7 @@ class ImagePlus
      * The version
      * @var string $version
      */
-    public $version = '3.0.3';
+    public $version = '3.0.4';
 
     /**
      * The class options
@@ -214,6 +214,7 @@ class ImagePlus
             $this->modx->controller->addCss($cssUrl . 'imageplus.min.css?v=v' . $this->version);
         }
         $this->modx->controller->addHtml('<script type="text/javascript">' .
+            'MODx.siteId = "' . $this->modx->user->getUserToken($this->modx->context->get('key')) . '";' .
             'ImagePlus.config = ' . json_encode(array_merge($this->getManagerOptions(), [
                 // The urls of the media sources are only needed by the manager scripts
                 'sources' => $this->loadSourceMap()

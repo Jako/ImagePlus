@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.4] - 2026-12-14
+
+### Fixed
+
+- Missing thumbnail of a grid column, because of the initialization order of `MODx.siteId`
+- Cleanup removes used crop files with another image format
+- AVIF crop files have no thumbnail and are not cleaned up
+
 ## [3.0.3] - 2026-12-10
 
 ### Added
