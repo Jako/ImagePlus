@@ -348,8 +348,8 @@ class Migration
         foreach ($tvs as $tv) {
             // The crop is converted to the first image crop of the template variable like in the template variable input
             $properties = $tv->get('input_properties');
-            $sizes = json_decode((is_array($properties)) ? ($properties['sizes'] ?? '') : '', true);
-            if (!is_array($sizes) || empty($sizes)) {
+            $sizes = $this->imageplus->parseCropSizes((is_array($properties)) ? ($properties['sizes'] ?? '') : '');
+            if (empty($sizes)) {
                 $sizes = $this->imageplus->getDefaultCropSizes();
             }
             $cropKey = (string)array_keys($sizes)[0];
@@ -628,8 +628,8 @@ class Migration
                 $changed = true;
             }
             // The target width and height are used as size and the target ratio as ratio of the image crop
-            $sizes = json_decode($properties['sizes'] ?? '', true);
-            if (!is_array($sizes) || empty($sizes)) {
+            $sizes = $this->imageplus->parseCropSizes($properties['sizes'] ?? '');
+            if (empty($sizes)) {
                 $constraint = $this->getCropConstraint($cropTargets);
                 if ($constraint) {
                     // The key of the image crop is the key, that was used for the target options

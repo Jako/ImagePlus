@@ -392,6 +392,56 @@ Remove them afterwards:
 [[!ImagePlusCleanup? &dryRun=`0`]]
 ```
 
+## ImagePlusRecalculate Snippet
+
+The image crops option is only used in the crop window. A stored image crop keeps
+its own target size, so a changed size of an image crop in the option changes
+no existing image. This snippet applies the current size of the image crops
+option to the image crops in the values of the Image+ template variables and
+creates their crop files again.
+
+The crop area (position and size) of an image crop is kept. If the aspect ratio
+of the image crop changed, the crop area doesn't fit anymore. By default, these
+image crops are skipped and reported. With `` &skipWrongRatio=`0` ``, the crop area
+is trimmed to the new aspect ratio, stays inside the old crop area and keeps its
+center. Image crops, that are not in the option anymore, and image crops
+without a crop area are skipped. Unchanged image crops are not touched.
+
+The old crop files stay in the crop folder, the
+[ImagePlusCleanup Snippet](#imagepluscleanup-snippet) removes them. The values
+of MIGX template variables and the default values of the template variables are
+not changed.
+
+The snippet only works for a logged-in manager user, that is a sudo user or a
+member of the Administrator user group. For all other visitors it changes
+nothing and returns no output. After changing values, the MODX cache is
+refreshed, because cached pages could contain the URL of an old crop file. All
+messages are logged in `core/cache/logs/imageplus_recalculate.log`.
+
+| Property       | Description                                                                                                                | Default                       |
+|----------------|----------------------------------------------------------------------------------------------------------------------------|-------------------------------|
+| dryRun         | Report the changes without saving them. An empty value keeps the dry run.                                                  | 1                             |
+| skipWrongRatio | Skip the image crops, whose crop area has another aspect ratio. Otherwise, the crop area is trimmed. An empty value skips. | 1                             |
+| tvname         | Comma-separated list of names or IDs of the Image+ template variables.                                                     | All Image+ template variables |
+| crop           | Comma-separated list of image crop keys.                                                                                   | All image crops               |
+| limit          | Maximum number of values to change, 0 for all. Run the snippet again to continue.                                          | 0                             |
+
+#### Example
+
+Call the snippet uncached on a page, that is only visible for administrators,
+while you are logged in to the manager in the same browser. First check the
+changes:
+
+```
+[[!ImagePlusRecalculate? &tvname=`image`]]
+```
+
+Apply them afterwards:
+
+```
+[[!ImagePlusRecalculate? &tvname=`image` &dryRun=`0`]]
+```
+
 [^1]: The first entry supercedes the second entry in the list etc.
 [^5]: See [phpThumb readme](https://raw.githubusercontent.com/JamesHeinrich/phpThumb/master/docs/phpthumb.readme.txt) for possible options. Maybe not all options are valid in your installation (because of server restrictions).
 [^6]: The template chunk placeholder are the same as in the output chunk of the template variable. The `@CHUNK`, `@FILE`, `@CODE` and `@INLINE` bindings are supported, i.e. ``&tpl=`@INLINE <img src="[[+url]]" alt="[[+alt]]">` ``. If pdoTools is installed, it parses the template, i.e. with Fenom syntax, and `@FILE` follows its settings. Otherwise `@FILE` reads from `assets/elements/chunks/`.

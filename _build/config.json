@@ -3,7 +3,7 @@
   "lowCaseName": "imageplus",
   "description": "Advanced Image Template Variable",
   "author": "Alan Pich, Thomas Jakobi",
-  "version": "3.0.4",
+  "version": "3.0.5",
   "package": {
     "elements": {
       "chunks": [
@@ -140,6 +140,36 @@
               "name": "minAge",
               "type": "numberfield",
               "value": "24"
+            }
+          ]
+        },
+        {
+          "name": "ImagePlusRecalculate",
+          "file": "imageplusrecalculate.snippet.php",
+          "description": "Snippet to recalculate the image crops after changing the image crops input option",
+          "properties": [
+            {
+              "name": "dryRun",
+              "type": "combo-boolean",
+              "value": "1"
+            },
+            {
+              "name": "skipWrongRatio",
+              "type": "combo-boolean",
+              "value": "1"
+            },
+            {
+              "name": "tvname",
+              "value": ""
+            },
+            {
+              "name": "crop",
+              "value": ""
+            },
+            {
+              "name": "limit",
+              "type": "numberfield",
+              "value": "0"
             }
           ]
         }

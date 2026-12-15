@@ -47,7 +47,7 @@ class ImagePlus
      * The version
      * @var string $version
      */
-    public $version = '3.0.4';
+    public $version = '3.0.5';
 
     /**
      * The class options
@@ -480,6 +480,21 @@ class ImagePlus
             'scaleX' => 1,
             'scaleY' => 1,
         ];
+    }
+
+    /**
+     * Get the image crops of the image crops option. The option is a JSON string, but a MIGX configuration can contain
+     * it as an object too.
+     *
+     * @param string|array|null $sizes
+     * @return array
+     */
+    public function parseCropSizes($sizes)
+    {
+        if (is_string($sizes)) {
+            $sizes = json_decode($sizes, true);
+        }
+        return (is_array($sizes)) ? $sizes : [];
     }
 
     /**

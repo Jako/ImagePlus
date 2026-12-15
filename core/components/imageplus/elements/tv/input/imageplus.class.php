@@ -77,12 +77,16 @@ class ImagePlusInputRender extends modTemplateVarInputRender
         $tvConfig->captionOn = (bool)$this->getTVConfig('allow_caption', $tvName, $contextSettings, $params['allowCaption'] ?? null);
         $tvConfig->creditsOn = (bool)$this->getTVConfig('allow_credits', $tvName, $contextSettings, $params['allowCredits'] ?? null);
         // The image crops are set by the crop sizes option
-        $sizes = json_decode($params['sizes'] ?? '', true);
-        if (!is_array($sizes) || empty($sizes)) {
+        $sizes = $imageplus->parseCropSizes($params['sizes'] ?? '');
+        if (empty($sizes)) {
             $sizes = $imageplus->getDefaultCropSizes();
         }
         $tvConfig->sizes = $sizes;
         $tvConfig->mediaSource = $source->get('id');
+        // A cleared field is filled with the default value of the template variable. The input of a resource has the
+        // inherited value of a @INHERIT default value. A binding, that is not resolved, is no value.
+        $defaultValue = trim((string)$this->tv->get('default_text'));
+        $tvConfig->defaultValue = ($defaultValue !== '' && $defaultValue[0] !== '@') ? $defaultValue : '';
         $tvConfig->tvId = $this->tv->get('id');
         $tvConfig->tvParams = $this->getInputOptions();
 

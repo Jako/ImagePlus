@@ -203,12 +203,30 @@ Ext.extend(ImagePlus.panel.input, MODx.Panel, {
             panel.items.get(0).setValue(this.image[panel.imageKey] || '');
         }, this);
     },
+    // Fill the field with the default value of the TV, i.e. the inherited value. A resource with the default value
+    // has no value of its own, so it inherits the value again.
+    applyDefaultValue: function () {
+        var data = ImagePlus.util.parseFileValue(this.options.defaultValue || '');
+        if (!data.image) {
+            return false;
+        }
+        this.image = Ext.apply({}, data);
+        this.imageBrowser.setValue(this.getBrowserValue());
+        Ext.each(this.textFields, function (panel) {
+            panel.items.get(0).setValue(this.image[panel.imageKey] || '');
+        }, this);
+        this.updateValue();
+        return true;
+    },
     // Fired when the image or the crops are changed in the browser
     onImageChange: function () {
         if (!this.initialized) {
             return;
         }
         var value = this.imageBrowser.parseValue(this.imageBrowser.getValue());
+        if (!value.image && this.applyDefaultValue()) {
+            return;
+        }
         this.image.image = value.image || '';
         this.image.baseUrl = value.baseUrl || '';
         this.image.sizes = value.sizes || {};
