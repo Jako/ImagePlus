@@ -360,27 +360,14 @@ class CropFile extends AbstractCropEngine
         $cacheKey = 'cropfile/' . md5(json_encode(array_merge([$source->get('id'), $src, $crop, $version], ($format !== '') ? [$format] : [], $quality ? ['q' . $quality] : [])));
         $cacheOptions = [xPDO::OPT_CACHE_KEY => 'imageplus'];
         $cached = $this->modx->cacheManager->get($cacheKey, $cacheOptions);
-        if (is_array($cached) && !empty($cached['error'])) {
-            // The crop file could not be created recently, so the original image is used without trying it again
-            return '';
-        }
         if (is_string($cached) && $cached !== '' && ($basePath === '' || is_file($basePath . $cached))) {
             return $cached;
         }
 
         $imageCrop = new ImageCrop($this->modx, $this->imageplus);
-        if ($version !== '') {
-            // The crop file of a local image could exist, if the cache entry is lost
-            $cropImage = $imageCrop->getCropFolder($src, $resourceId, $tvId) . ImageCrop::getCropName($src, $crop, (string)$version, $format, $quality);
-            if (is_file($basePath . $cropImage)) {
-                $this->modx->cacheManager->set($cacheKey, $cropImage, 0, $cacheOptions);
-                return $cropImage;
-            }
-        }
         $result = $imageCrop->create($source, $src, $crop, $resourceId, $tvId, $format, $quality);
         if (isset($result['error'])) {
-            $this->modx->log(xPDO::LOG_LEVEL_ERROR, 'The crop file of ' . $src . ' in the media source ' . $source->get('id') . ' could not be created: ' . $result['error'], '', 'Image+');
-            $this->modx->cacheManager->set($cacheKey, ['error' => true], 3600, $cacheOptions);
+            $this->modx->log(xPDO::LOG_LEVEL_ERROR, 'The crop file of ' . $src . ' in the media source ' . $source->get('id') . ' could not be created: ' . $result['error'] . ' The original image is used instead. Warning: Creating the crop file is retried on every output until the error is fixed.', '', 'Image+');
             return '';
         }
         $this->modx->cacheManager->set($cacheKey, $result['image'], 0, $cacheOptions);

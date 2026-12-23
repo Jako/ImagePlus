@@ -3,7 +3,7 @@
   "lowCaseName": "imageplus",
   "description": "Advanced Image Template Variable",
   "author": "Alan Pich, Thomas Jakobi",
-  "version": "3.0.5",
+  "version": "3.0.6",
   "package": {
     "elements": {
       "chunks": [
